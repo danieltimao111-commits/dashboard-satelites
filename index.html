@@ -103,61 +103,69 @@
       </div>
     </section>
 
-    <!-- CARDS DOS KPIS OPERACIONAIS (COM ÍNDICE DE REPARO) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-      <div class="glass-card p-4 flex items-center gap-3">
-        <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0"><i data-lucide="calendar" class="w-5 h-5"></i></div>
-        <div class="min-w-0">
-          <p class="text-[11px] font-semibold text-slate-500 uppercase truncate">1. Agendamentos</p>
-          <p id="kpiAgendamentos" class="text-xl font-black text-slate-800">0</p>
-          <span class="text-[10px] text-slate-400 block truncate">Todas as OS criadas</span>
+    <!-- CARDS DOS KPIS OPERACIONAIS (ORGANIZADOS EM 5 COLUNAS PARA EVITAR CORTE) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      
+      <!-- Coluna 1: Agendamentos e Realizados -->
+      <div class="glass-card p-4 flex flex-col justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl shrink-0"><i data-lucide="calendar" class="w-5 h-5"></i></div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase truncate">1. Agendamentos</p>
+            <p id="kpiAgendamentos" class="text-lg font-black text-slate-800">0</p>
+            <span class="text-[10px] text-slate-400 block truncate">Todas as OS criadas</span>
+          </div>
+        </div>
+        <div class="border-t border-slate-100 pt-2 flex items-center gap-3">
+          <div class="p-2 bg-blue-50 text-blue-600 rounded-xl shrink-0"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
+          <div class="min-w-0">
+            <p class="text-[10px] font-semibold text-slate-500 uppercase truncate">2. Realizados</p>
+            <p id="kpiRealizados" class="text-base font-black text-slate-800">0</p>
+            <span id="kpiTaxaConversao" class="text-[10px] text-blue-600 font-bold block truncate">0% Conversão</span>
+          </div>
         </div>
       </div>
 
-      <div class="glass-card p-4 flex items-center gap-3">
-        <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl shrink-0"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
-        <div class="min-w-0">
-          <p class="text-[11px] font-semibold text-slate-500 uppercase truncate">2. Realizados</p>
-          <p id="kpiRealizados" class="text-xl font-black text-slate-800">0</p>
-          <span id="kpiTaxaConversao" class="text-[10px] text-blue-600 font-bold block truncate">0% de Conversão</span>
-        </div>
-      </div>
-
+      <!-- Coluna 2: No Show -->
       <div class="glass-card p-4 flex items-center gap-3">
         <div class="p-2.5 bg-rose-50 text-rose-600 rounded-xl shrink-0"><i data-lucide="user-x" class="w-5 h-5"></i></div>
         <div class="min-w-0">
           <p class="text-[11px] font-semibold text-slate-500 uppercase truncate">3. No Show (%)</p>
-          <p id="kpiNoShow" class="text-xl font-black text-slate-800">0%</p>
+          <p id="kpiNoShow" class="text-lg font-black text-slate-800">0%</p>
           <span id="kpiNoShowQtd" class="text-[10px] text-rose-500 font-medium block truncate">0 não comparecimentos</span>
         </div>
       </div>
 
+      <!-- Coluna 3: Índice de Reparo -->
       <div class="glass-card p-4 flex items-center gap-3">
         <div class="p-2.5 bg-teal-50 text-teal-600 rounded-xl shrink-0"><i data-lucide="activity" class="w-5 h-5"></i></div>
         <div class="min-w-0">
           <p class="text-[11px] font-semibold text-slate-500 uppercase truncate">Índice de Reparo</p>
-          <p id="kpiIndiceReparo" class="text-xl font-black text-slate-800">0%</p>
-          <span id="kpiIndiceReparoSub" class="text-[10px] text-teal-600 font-bold block truncate">Reparos / Oportunidades</span>
+          <p id="kpiIndiceReparo" class="text-lg font-black text-teal-700">0%</p>
+          <span id="kpiIndiceReparoSub" class="text-[10px] text-teal-600 font-bold block truncate">12 reparos / 61 total</span>
         </div>
       </div>
 
+      <!-- Coluna 4: Faturamento Bruto -->
       <div class="glass-card p-4 flex items-center gap-3">
         <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0"><i data-lucide="dollar-sign" class="w-5 h-5"></i></div>
         <div class="min-w-0">
           <p class="text-[11px] font-semibold text-slate-500 uppercase truncate">4. Faturamento Bruto</p>
-          <p id="kpiFaturamento" class="text-sm sm:text-base font-black text-slate-900 tracking-tight leading-tight my-0.5">R$ 0,00</p>
+          <p id="kpiFaturamento" class="text-sm font-black text-slate-900 tracking-tight leading-tight my-0.5">R$ 0,00</p>
           <span class="text-[10px] text-emerald-600 font-bold block truncate">Somente OS Realizadas</span>
         </div>
       </div>
 
+      <!-- Coluna 5: Ticket Médio -->
       <div class="glass-card p-4 flex items-center gap-3">
         <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl shrink-0"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
         <div class="min-w-0">
           <p class="text-[11px] font-semibold text-slate-500 uppercase truncate">5. Ticket Médio</p>
-          <p id="kpiTicketMedio" class="text-sm sm:text-base font-black text-slate-900 tracking-tight leading-tight my-0.5">R$ 0,00</p>
-          <span class="text-[10px] text-slate-400 block truncate">Faturamento / OS Realizada</span>
+          <p id="kpiTicketMedio" class="text-sm font-black text-slate-900 tracking-tight leading-tight my-0.5">R$ 0,00</p>
+          <span class="text-[10px] text-slate-400 block truncate">Faturamento / Realizados</span>
         </div>
       </div>
+
     </section>
 
     <!-- GRÁFICOS GERENCIAIS OPERACIONAIS -->
@@ -646,22 +654,22 @@
       const taxaConversao = totalAgendamentos > 0 ? ((totalRealizados / totalAgendamentos) * 100).toFixed(1) : 0;
       const taxaNoShow = totalAgendamentos > 0 ? ((totalNoShow / totalAgendamentos) * 100).toFixed(2) : 0;
 
-      // CÁLCULO DO ÍNDICE DE REPARO
-      // Conta quantos serviços realizados são de REPARO e quantas são Oportunidades de Troca de Parabrisa (Troca de PB, QIE, etc.)
+      // CÁLCULO CORRETO DO ÍNDICE DE REPARO: Reparos / (Troca de PB + Reparos)
       let totalReparos = 0;
-      let totalOportunidadesPB = 0;
+      let totalTrocasPB = 0;
 
       realizadasRows.forEach(r => {
         const prod = String(r.agrupamentoProduto || '').toUpperCase();
         if (prod.includes('REPARO')) {
           totalReparos += 1;
         }
-        if (prod.includes('REPARO') || prod.includes('TROCA') || prod.includes('PB') || prod.includes('QIE')) {
-          totalOportunidadesPB += 1;
+        if (prod.includes('TROCA') || prod.includes('PB') || prod.includes('PARABRISA') || prod.includes('QIE')) {
+          totalTrocasPB += 1;
         }
       });
 
-      const indiceReparo = totalOportunidadesPB > 0 ? ((totalReparos / totalOportunidadesPB) * 100).toFixed(1) : 0;
+      const baseCalculoReparo = totalReparos + totalTrocasPB;
+      const indiceReparo = baseCalculoReparo > 0 ? ((totalReparos / baseCalculoReparo) * 100).toFixed(1) : 0;
 
       const faturamentoTotal = realizadasRows.reduce((acc, r) => acc + parseValueNumber(r.valorOS), 0);
       const ticketMedio = totalRealizados > 0 ? (faturamentoTotal / totalRealizados) : 0;
@@ -672,7 +680,7 @@
       document.getElementById('kpiNoShow').innerText = `${taxaNoShow}%`;
       document.getElementById('kpiNoShowQtd').innerText = `${totalNoShow} não comparecimentos`;
       document.getElementById('kpiIndiceReparo').innerText = `${indiceReparo}%`;
-      document.getElementById('kpiIndiceReparoSub').innerText = `${totalReparos} reparos / ${totalOportunidadesPB} op. PB`;
+      document.getElementById('kpiIndiceReparoSub').innerText = `${totalReparos} reparos / ${baseCalculoReparo} total`;
       document.getElementById('kpiFaturamento').innerText = `R$ ${faturamentoTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('kpiTicketMedio').innerText = `R$ ${ticketMedio.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
@@ -862,7 +870,7 @@
             realizados: 0,
             noshow: 0,
             reparos: 0,
-            oportunidadesPB: 0,
+            trocasPB: 0,
             faturamento: 0
           };
         }
@@ -879,8 +887,8 @@
           if (prod.includes('REPARO')) {
             groupMap[groupKey].reparos += 1;
           }
-          if (prod.includes('REPARO') || prod.includes('TROCA') || prod.includes('PB') || prod.includes('QIE')) {
-            groupMap[groupKey].oportunidadesPB += 1;
+          if (prod.includes('TROCA') || prod.includes('PB') || prod.includes('PARABRISA') || prod.includes('QIE')) {
+            groupMap[groupKey].trocasPB += 1;
           }
         } else if (st === 'NO SHOW') {
           groupMap[groupKey].noshow += 1;
@@ -889,7 +897,8 @@
 
       const result = Object.values(groupMap).map(item => {
         const noshowPct = item.agendamentos > 0 ? (item.noshow / item.agendamentos) * 100 : 0;
-        const indiceReparo = item.oportunidadesPB > 0 ? (item.reparos / item.oportunidadesPB) * 100 : 0;
+        const baseReparo = item.reparos + item.trocasPB;
+        const indiceReparo = baseReparo > 0 ? (item.reparos / baseReparo) * 100 : 0;
         const ticket = item.realizados > 0 ? (item.faturamento / item.realizados) : 0;
         return {
           ...item,
